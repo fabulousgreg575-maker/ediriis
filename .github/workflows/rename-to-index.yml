@@ -1,0 +1,20 @@
+name: Rename ediriis.html to index.html
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rename file
+        run: |
+          git mv ediriis.html index.html
+          git config user.name "fabulousgreg575-maker"
+          git config user.email "fabulousgreg575-maker@users.noreply.github.com"
+          git commit -m "Rename ediriis.html to index.html"
+          git push
